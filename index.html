@@ -234,6 +234,9 @@ footer{background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 45%);border
 .grp-hint{display:block;text-align:center;color:#25d366;font-weight:700;font-size:15px;margin:0 0 8px;animation:arbounce .8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.grp-fab .ar,.grp-hint{animation:none}}
 
+/* fix: keep footer clear of the floating button */
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
 /* ===== success page ===== */
 .ok{padding:4px 0}
 .ok-badge{width:84px;height:84px;margin:2px auto 10px}
@@ -524,7 +527,17 @@ function showSuccess(name, code, existing){
   var fab = document.getElementById("wa-fab");
   fab.href = wa.href; fab.hidden = false;
   if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ fab.hidden = es[0].isIntersecting; }, { threshold:.6 }).observe(wa);
+    var ar = fab.querySelector(".ar");
+    function dir(up){ ar.textContent = up ? "\uD83D\uDC46" : "\uD83D\uDC47"; fab.dataset.dir = up ? "up" : "down"; }
+    new IntersectionObserver(function(es){
+      var e = es[0];
+      fab.hidden = e.isIntersecting;
+      if (!e.isIntersecting) dir(e.boundingClientRect.top < 0); // الزر الأصلي فوق الشاشة => سهم لأعلى، تحتها => سهم لأسفل
+    }, { threshold:.6 }).observe(wa);
+    fab.addEventListener("click", function(ev){
+      ev.preventDefault();
+      try{ wa.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); }catch(e){}
+    });
   }
   setTimeout(function(){ try{ wa.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); }catch(e){} }, 1800);
   try{ ok.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); document.getElementById("okt").focus({ preventScroll:true }); }catch(e){}
