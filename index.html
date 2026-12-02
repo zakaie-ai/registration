@@ -219,6 +219,21 @@ footer{background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 45%);border
 #bk[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .gmsg{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
 
+/* ===== group link glow + support fallback ===== */
+.grp-glow{background:linear-gradient(135deg,#25d366,#128c4a)!important;color:#04210f!important;font-weight:700;animation:grpglow 1s ease-in-out infinite alternate}
+@keyframes grpglow{from{box-shadow:0 0 8px 0 rgba(37,211,102,.55),0 8px 20px -10px rgba(37,211,102,.7)}to{box-shadow:0 0 30px 7px rgba(37,211,102,.95),0 12px 32px -6px rgba(37,211,102,.9)}}
+.grp-help{margin-top:14px;padding:12px 14px;border:1px dashed rgba(255,196,0,.55);border-radius:14px;background:rgba(255,196,0,.08);text-align:center}
+.grp-help p{margin:0 0 10px!important;font-size:13.5px;color:#ffd666!important;line-height:1.8}
+.grp-help .btn{width:100%;background:transparent;color:var(--ink);border:1.5px solid #ffc400;font-size:15px!important;padding:12px!important}
+.grp-help .btn:hover{background:rgba(255,196,0,.14)}
+@media(prefers-reduced-motion:reduce){.grp-glow{animation:none;box-shadow:0 0 18px 3px rgba(37,211,102,.7)}}
+
+.grp-fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;width:calc(100% - 32px);max-width:420px;padding:15px 18px;border-radius:16px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.grp-fab .ar{display:inline-block;animation:arbounce .8s ease-in-out infinite alternate}
+@keyframes arbounce{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.grp-hint{display:block;text-align:center;color:#25d366;font-weight:700;font-size:15px;margin:0 0 8px;animation:arbounce .8s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.grp-fab .ar,.grp-hint{animation:none}}
+
 /* ===== success page ===== */
 .ok{padding:4px 0}
 .ok-badge{width:84px;height:84px;margin:2px auto 10px}
@@ -358,17 +373,19 @@ footer p.cr{direction:rtl;margin-top:16px;font-size:13.5px}footer p.cr b{color:v
           <div><small>المكان</small><b>واتساب (أونلاين)</b></div>
           <div><small>كود الحجز</small><b dir="ltr" id="tkcode"></b></div>
         </div>
-        <div class="tkt-f">
-          <a class="tk-btn" id="cal" href="#" target="_blank" rel="noopener">📅 أضف الموعد للتقويم</a>
-          <button class="tk-btn" type="button" id="cpy">نسخ كود الحجز</button>
-        </div>
+
       </div>
 
       <ol class="steps">
         <li class="stp"><span class="sn">1</span><div>
-          <h3>احصل على رابط مجموعة الورشة</h3>
-          <p>اضغط الزر أدناه ليحوّلك إلى فريق ذكائي على واتساب ويرسل لك رابط المجموعة. يمكنك أيضًا طلبه من المسوّق الذي أعطاك رابط التسجيل.</p>
-          <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">اطلب رابط مجموعة الورشة من فريق ذكائي</a>
+          <h3>انضم إلى مجموعة الورشة على واتساب</h3>
+          <p>اضغط الزر أدناه للانضمام إلى مجموعة الورشة. ستصلك فيها كل التفاصيل والتنبيهات.</p>
+          <span class="grp-hint">👇 اضغط هنا للانضمام للمجموعة</span>
+          <a class="btn btn-wa grp-glow" id="wa" href="#" target="_blank" rel="noopener">انضم إلى مجموعة الورشة الآن</a>
+          <div class="grp-help">
+            <p>⚠️ إذا كان الرابط لا يعمل أو تعذّر الانضمام، يمكنك طلب الرابط من المسوّق الذي سجّلت عن طريقه، أو التواصل معه مباشرة على واتساب ليضيفك للمجموعة.</p>
+            <a class="btn" id="wa-help" href="#" target="_blank" rel="noopener">📞 اطلب الرابط من المسوّق: <span dir="ltr">+249994472238</span></a>
+          </div>
         </div></li>
         <li class="stp"><span class="sn">2</span><div>
           <h3>🎁 استلم الكتيب الاحترافي</h3>
@@ -403,6 +420,8 @@ footer p.cr{direction:rtl;margin-top:16px;font-size:13.5px}footer p.cr b{color:v
   <p class="cr">© 2026 جميع الحقوق محفوظة لـ <b>ذكائي</b></p>
 </div></footer>
 
+<a class="btn btn-wa grp-glow grp-fab" id="wa-fab" href="#" target="_blank" rel="noopener" hidden><span class="ar">👇</span> انضم إلى مجموعة الورشة الآن</a>
+
 <script>
 (function(){
 var D=document,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -424,6 +443,8 @@ if(!rm){D.querySelectorAll('.card').forEach(function(c){
 // ===== الإعدادات =====
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1fG9nk6T2wS1WPX3X1BvMBMq-EXRxdZbkAPhrp5JwvS8gb20eROYhArQwxmXqHw4POA/exec";
 var TEAM_WHATSAPP = "249902375181";
+var GROUP_URL = "https://chat.whatsapp.com/LS1D51hGr2pCdpFuZNYB6M"; // ضع هنا رابط مجموعة الواتساب، مثال: https://chat.whatsapp.com/XXXXXXXX
+var SUPPORT_WHATSAPP = "249994472238"; // 0994472238 بصيغة دولية (السودان)
 var form = document.getElementById("f");
 function val(id){ return document.getElementById(id).value.trim(); }
 function mark(id, bad){ document.getElementById(id).closest(".f").classList.toggle("bad", bad); return !bad; }
@@ -491,23 +512,24 @@ function showSuccess(name, code, existing){
   document.getElementById("okt").textContent = title;
   ok.classList.toggle("is-dupe", existing);
   var msg = "مرحبًا ذكائي ZAKAIE\nأنا " + name + " وسجّلت في ورشة «تصميم موقع إلكتروني بدون كتابة كود» يوم 16 ديسمبر (كود الحجز: " + code + ").\nأرجو إرسال رابط مجموعة الورشة على واتساب.";
-  document.getElementById("wa").href = "https://wa.me/" + TEAM_WHATSAPP + "?text=" + encodeURIComponent(msg);
-  document.getElementById("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("ورشة: تصميم موقع إلكتروني بدون كتابة كود - ذكائي") + "&dates=20261216T193000/20261216T213000&details=" + encodeURIComponent("الورشة تُقام على واتساب. اطلب رابط المجموعة من فريق ذكائي.") + "&location=" + encodeURIComponent("واتساب");
+  var helpMsg = "مرحبًا ذكائي ZAKAIE\nأنا " + name + " (كود الحجز: " + code + ") سجّلت في الورشة، لكن رابط مجموعة الواتساب لا يعمل أو تعذّر الانضمام. أرجو إرسال رابط المجموعة أو إضافتي إليها.";
+  document.getElementById("wa-help").href = "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent(helpMsg);
+  var wa = document.getElementById("wa");
+  if (GROUP_URL){ wa.href = GROUP_URL; }
+  else { wa.href = document.getElementById("wa-help").href; wa.textContent = "اطلب رابط مجموعة الورشة الآن"; }
   var h = document.getElementById("regh"), p = document.getElementById("regp");
   if (h) h.innerHTML = existing ? "أهلًا بعودتك" : "تم <span class=\"grad\">تسجيلك</span>";
   if (p) p.style.display = "none";
   ok.style.display = "block";
+  var fab = document.getElementById("wa-fab");
+  fab.href = wa.href; fab.hidden = false;
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ fab.hidden = es[0].isIntersecting; }, { threshold:.6 }).observe(wa);
+  }
+  setTimeout(function(){ try{ wa.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); }catch(e){} }, 1800);
   try{ ok.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); document.getElementById("okt").focus({ preventScroll:true }); }catch(e){}
   if (!existing && !REDUCE) confetti();
 }
-document.getElementById("cpy").addEventListener("click", function(){
-  var b = this, c = document.getElementById("tkcode").textContent;
-  function done(){ b.textContent = "تم النسخ ✓"; setTimeout(function(){ b.textContent = "نسخ كود الحجز"; }, 2000); }
-  try{
-    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(c).then(done); return; }
-    var t = document.createElement("textarea"); t.value = c; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t); done();
-  }catch(e){}
-});
 
 // ===== بوابة الكتيب: متابعة الصفحتين ثم فتح الكتيب =====
 var BOOKLET_URL = ""; // ضع هنا رابط الكتيب (PDF أو Google Drive). إن تُرك فارغًا يُحوَّل الزائر لواتساب الفريق لطلبه.
